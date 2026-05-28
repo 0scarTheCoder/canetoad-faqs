@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Canetoad — FAQ &amp; how to use</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-app: #ffffff;
+    --bg-hero: rgb(2, 8, 23);
+    --bg-card: #f8fafc;
+    --fg: rgb(2, 8, 23);
+    --fg-invert: #ffffff;
+    --muted: rgb(100, 116, 139);
+    --muted-on-dark: rgb(148, 163, 184);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-light: rgb(226, 232, 240);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Geist", "Geist Fallback", -apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    color: var(--fg);
+    background: var(--bg-app);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .wordmark {
+    font-style: italic;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-size: 18px;
+  }
+
+  /* NAV */
+  nav.top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    padding: 24px 0;
+    z-index: 10;
+  }
+  nav.top .row { display: flex; align-items: center; justify-content: space-between; }
+  nav.top .links { display: flex; gap: 36px; align-items: center; font-size: 15px; font-weight: 500; }
+  nav.top a, nav.top .link-btn {
+    color: var(--fg-invert);
+    opacity: 0.9;
+    background: none; border: none; cursor: pointer; font: inherit;
+  }
+  nav.top a:hover { opacity: 1; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    background: var(--bg-hero);
+    color: var(--fg-invert);
+    overflow: hidden;
+    padding: 200px 0 120px;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at 50% 30%, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 80%);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: -200px; left: 50%;
+    width: 900px; height: 600px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(127, 86, 217, 0.35) 0%, rgba(40, 23, 61, 0.15) 40%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero .container { position: relative; z-index: 2; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted-on-dark);
+    margin-bottom: 24px;
+  }
+  h1.display {
+    font-size: 72px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -1.8px;
+    margin: 0 0 28px;
+    max-width: 900px;
+  }
+  .lead {
+    font-size: 20px;
+    line-height: 32px;
+    color: var(--muted-on-dark);
+    max-width: 620px;
+    margin: 0 0 40px;
+  }
+  .cta-row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center;
+    padding: 12px 22px;
+    background: #ffffff;
+    color: var(--fg);
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: 8px;
+    transition: transform .15s ease;
+  }
+  .btn-primary:hover { transform: translateY(-1px); }
+  .btn-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--fg-invert);
+  }
+  .btn-link.dark { color: var(--fg); }
+  .btn-link .arrow { transition: transform .15s ease; }
+  .btn-link:hover .arrow { transform: translateX(3px); }
+
+  /* SECTION */
+  section { padding: 96px 0; }
+  .section-eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  h2.section {
+    font-size: 44px;
+    font-weight: 600;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin: 0 0 16px;
+  }
+  .section-lead {
+    font-size: 18px;
+    line-height: 28px;
+    color: var(--muted);
+    max-width: 640px;
+    margin: 0 0 56px;
+  }
+
+  /* TILES */
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .tiles-4 { grid-template-columns: repeat(4, 1fr); }
+  .tile {
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 32px;
+    background: #fff;
+    transition: border-color .15s ease, transform .15s ease;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .tile:hover { border-color: rgb(148, 163, 184); transform: translateY(-2px); }
+  .tile h3 { font-size: 22px; font-weight: 600; margin: 0; letter-spacing: -0.3px; }
+  .tile p { color: var(--muted); margin: 0; font-size: 15px; line-height: 24px; }
+  .tile.tile-featured {
+    background: var(--bg-hero);
+    color: var(--fg-invert);
+    border-color: var(--bg-hero);
+    position: relative;
+    overflow: hidden;
+  }
+  .tile.tile-featured::after {
+    content: "";
+    position: absolute; bottom: -60px; right: -60px;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(127,86,217,0.45), transparent 70%);
+    pointer-events: none;
+  }
+  .tile.tile-featured > * { position: relative; z-index: 2; }
+  .tile.tile-featured p { color: rgb(148, 163, 184); }
+  .tile.tile-featured:hover { border-color: rgb(127, 86, 217); }
+  .tile .tile-link { margin-top: auto; padding-top: 16px; font-weight: 600; font-size: 14px; }
+
+  /* FAQ */
+  .faq-toolbar {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px;
+    align-items: center;
+  }
+  .faq-pill {
+    border: 1px solid var(--border-light);
+    background: #fff;
+    color: var(--fg);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .faq-pill:hover { border-color: rgb(148, 163, 184); }
+  .faq-pill.active { background: var(--bg-hero); color: var(--fg-invert); border-color: var(--bg-hero); }
+  .faq-search {
+    flex: 1; min-width: 240px; max-width: 360px;
+    padding: 10px 16px;
+    border: 1px solid var(--border-light);
+    border-radius: 999px;
+    font-size: 14px;
+    font-family: inherit;
+  }
+  .faq-search:focus { outline: 2px solid rgb(127, 86, 217); outline-offset: -1px; border-color: transparent; }
+
+  .faq-list { border-top: 1px solid var(--border-light); }
+  .faq-item { border-bottom: 1px solid var(--border-light); }
+  .faq-q {
+    width: 100%; background: none; border: none; cursor: pointer;
+    padding: 24px 0; text-align: left;
+    font: inherit; font-size: 17px; font-weight: 600; color: var(--fg);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .faq-q .icon { font-size: 24px; line-height: 1; color: var(--muted); transition: transform .2s ease; }
+  .faq-item[data-open="true"] .faq-q .icon { transform: rotate(45deg); }
+  .faq-a {
+    overflow: hidden; max-height: 0;
+    transition: max-height .25s ease;
+    color: var(--muted);
+    font-size: 16px; line-height: 26px;
+  }
+  .faq-item[data-open="true"] .faq-a { max-height: 600px; padding-bottom: 24px; }
+  .faq-a a.inline { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .faq-meta { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .badge-draft {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgb(254, 243, 199);
+    color: rgb(146, 64, 14);
+    margin-left: 8px;
+    vertical-align: 2px;
+  }
+
+  /* USE CASES */
+  .uc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .uc-card {
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 32px;
+    background: #fff;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .uc-card .persona {
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: rgb(127, 86, 217);
+  }
+  .uc-card h3 { font-size: 22px; font-weight: 600; margin: 0; letter-spacing: -0.3px; }
+  .uc-card p { color: var(--muted); margin: 0; font-size: 15px; line-height: 24px; }
+  .uc-steps { font-size: 14px; color: var(--muted); margin: 12px 0 0; padding-left: 18px; }
+  .uc-steps li { margin: 4px 0; }
+  .uc-card .btn-link.dark { margin-top: 16px; font-size: 14px; }
+
+  /* TUTORIALS */
+  .tut-group { margin-bottom: 48px; }
+  .tut-group h3 { font-size: 22px; font-weight: 600; margin: 0 0 20px; letter-spacing: -0.3px; }
+  .tut-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .tut-card {
+    border: 1px solid var(--border-light);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+    transition: border-color .15s ease, transform .15s ease;
+    display: flex; flex-direction: column;
+  }
+  .tut-card:hover { border-color: rgb(148, 163, 184); transform: translateY(-2px); }
+  .tut-thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--bg-hero) center/cover no-repeat;
+    display: block;
+    cursor: pointer;
+  }
+  .tut-thumb img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .tut-thumb iframe {
+    width: 100%; height: 100%; border: 0; display: block;
+  }
+  .tut-thumb .play {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(2, 8, 23, 0.15);
+    color: #fff;
+    transition: background .15s ease;
+  }
+  .tut-thumb .play svg { filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4)); }
+  .tut-card:hover .tut-thumb .play { background: rgba(2, 8, 23, 0.35); }
+  .tut-thumb .duration {
+    position: absolute; bottom: 8px; right: 8px;
+    background: rgba(0,0,0,0.85);
+    color: #fff;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px; font-weight: 500;
+  }
+  .tut-thumb .open-yt {
+    position: absolute; top: 8px; right: 8px;
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px; font-weight: 500;
+    text-decoration: none;
+    opacity: 0; transition: opacity .15s ease;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .tut-card:hover .tut-thumb .open-yt { opacity: 1; }
+  .tut-thumb .open-yt:hover { background: rgba(0,0,0,0.9); }
+  .tut-body { padding: 16px 16px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .tut-body .title { font-size: 15px; font-weight: 600; line-height: 22px; }
+  .tut-body .blurb { font-size: 13px; color: var(--muted); line-height: 20px; margin: 0; }
+
+  /* CTA BLOCK */
+  .cta-block {
+    background: var(--bg-hero);
+    color: var(--fg-invert);
+    border-radius: 24px;
+    padding: 96px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin: 64px 0;
+  }
+  .cta-block::after {
+    content: "";
+    position: absolute;
+    bottom: -200px; left: 50%;
+    width: 700px; height: 500px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(127, 86, 217, 0.4) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-block > * { position: relative; z-index: 2; }
+  .cta-block h2 { font-size: 44px; font-weight: 600; letter-spacing: -1px; line-height: 1.1; margin: 0 0 16px; }
+  .cta-block p { font-size: 18px; line-height: 28px; color: var(--muted-on-dark); margin: 0 auto 32px; max-width: 560px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg-hero);
+    color: var(--fg-invert);
+    padding: 80px 0 32px;
+  }
+  footer .grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 64px;
+  }
+  footer .brand p { color: var(--muted-on-dark); margin: 16px 0 24px; font-size: 14px; }
+  footer .socials { display: flex; gap: 16px; }
+  footer .socials a { color: var(--muted-on-dark); }
+  footer .socials a:hover { color: var(--fg-invert); }
+  footer h4 { font-size: 14px; font-weight: 600; margin: 0 0 16px; }
+  footer ul { list-style: none; padding: 0; margin: 0; }
+  footer li { margin-bottom: 12px; }
+  footer li a { color: var(--muted-on-dark); font-size: 14px; }
+  footer li a:hover { color: var(--fg-invert); }
+  footer .rule { border-top: 1px solid var(--border); margin: 24px 0 16px; }
+  footer .legal { color: var(--muted-on-dark); font-size: 13px; }
+
+  /* PREVIEW BANNER */
+  .preview-banner {
+    background: rgb(245, 158, 11);
+    color: rgb(69, 26, 3);
+    text-align: center;
+    padding: 10px 24px;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .preview-banner a { text-decoration: underline; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .tiles, .tiles-4 { grid-template-columns: 1fr; }
+    .uc-grid { grid-template-columns: 1fr; }
+    .tut-grid { grid-template-columns: repeat(2, 1fr); }
+    h1.display { font-size: 48px; letter-spacing: -1.2px; }
+    h2.section { font-size: 32px; }
+    .hero { padding: 140px 0 80px; }
+    footer .grid { grid-template-columns: 1fr; }
+    nav.top .links { gap: 18px; font-size: 14px; }
+  }
+  @media (max-width: 600px) {
+    .tut-grid { grid-template-columns: 1fr; }
+    .cta-block { padding: 64px 24px; border-radius: 16px; }
+    h1.display { font-size: 38px; line-height: 1.05; }
+  }
+</style>
+</head>
+<body>
+<header style="background: var(--bg-hero); color: white;">
+  <nav class="top">
+    <div class="container row">
+      <a href="https://www.canetoad.ai/" class="wordmark">CANETOAD</a>
+      <div class="links">
+        <a href="why.html">Why Canetoad</a>
+        <a href="#faq" style="border-bottom: 2px solid white; padding-bottom: 2px;">FAQ &amp; How-to</a>
+        <a href="https://www.canetoad.ai/#pricing">Pricing</a>
+        <a href="https://www.canetoad.ai/blog">Blog</a>
+        <a href="https://www.canetoad.ai/" class="link-btn">Sign in →</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="container">
+      <h1 class="display">Everything you need<br/>to get the most out<br/>of Canetoad.</h1>
+      <p class="lead">
+        A curated set of answers, worked examples, and short tutorials for investors, geologists, and anyone evaluating Canetoad for the first time.
+      </p>
+      <div class="cta-row">
+        <a href="#faq" class="btn-primary">Browse the FAQ</a>
+        <a href="#use-cases" class="btn-link"><span>See worked examples</span><span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- TILES -->
+<section style="padding-top: 96px;">
+  <div class="container">
+    <div class="tiles tiles-4">
+      <a href="why.html" class="tile tile-featured">
+        <h3>Why Canetoad</h3>
+        <p>The pitch in one page — the problem, the workflow, what changes when you use Canetoad.</p>
+        <span class="tile-link">Read the case →</span>
+      </a>
+      <a href="#faq" class="tile">
+        <h3>FAQ</h3>
+        <p>Short, direct answers to the questions investors and explorers ask most.</p>
+        <span class="tile-link">Browse questions →</span>
+      </a>
+      <a href="#use-cases" class="tile">
+        <h3>Use cases</h3>
+        <p>Step-by-step walkthroughs for real scenarios — reading announcements, prospecting, sharing.</p>
+        <span class="tile-link">See walkthroughs →</span>
+      </a>
+      <a href="#tutorials" class="tile">
+        <h3>Tutorials</h3>
+        <p>Two-minute videos covering the 3D mapping tool, timeline bar, exporting, and more.</p>
+        <span class="tile-link">Watch tutorials →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <h2 class="section">Frequently asked questions</h2>
+    <p class="section-lead">Pick a category, or search. Every answer links to the related tutorial video or worked example where one exists.</p>
+
+    <div class="faq-toolbar" id="faq-toolbar">
+      <button class="faq-pill active" data-cat="all">All</button>
+      <button class="faq-pill" data-cat="general">General</button>
+      <button class="faq-pill" data-cat="announcements">Announcements</button>
+      <button class="faq-pill" data-cat="viz">3D &amp; visualisation</button>
+      <button class="faq-pill" data-cat="sharing">Sharing &amp; export</button>
+      <button class="faq-pill" data-cat="data">Data sources</button>
+      <button class="faq-pill" data-cat="api">API &amp; pipelines</button>
+      <button class="faq-pill" data-cat="pricing">Pricing</button>
+      <button class="faq-pill" data-cat="enterprise">Enterprise</button>
+      <button class="faq-pill" data-cat="privacy">Privacy &amp; security</button>
+      <input type="search" class="faq-search" id="faq-search" placeholder="Search FAQs…" />
+    </div>
+
+    <div class="faq-list" id="faq-list">
+      <!-- FAQ items injected by JS from window.FAQ -->
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section id="use-cases" style="background: var(--bg-card);">
+  <div class="container">
+    <h2 class="section">How to use Canetoad</h2>
+    <p class="section-lead">Pick the thing you're trying to do. Each walkthrough is a 2–5 minute read with screenshots and the tutorial video that pairs with it.</p>
+
+    <div class="uc-grid">
+
+      <article class="uc-card">
+        <span class="persona">Announcements</span>
+        <h3>Read a fresh ASX announcement in 5 minutes</h3>
+        <p>A company just dropped drill results. Get a defensible read on whether today's holes are meaningfully better than what came before — without needing a geology degree.</p>
+        <ol class="uc-steps">
+          <li>Open the announcement from the ASX feed</li>
+          <li>Toggle on the company's prior drill collars + assays</li>
+          <li>Use the Timeline Bar to compare today's section to historical sections</li>
+          <li>Screenshot the comparison + share via link</li>
+        </ol>
+        <a href="#" class="btn-link dark"><span>Read the walkthrough</span><span class="arrow">→</span></a>
+      </article>
+
+      <article class="uc-card">
+        <span class="persona">Announcements</span>
+        <h3>Compare today's results to a company's full history</h3>
+        <p>One announcement on its own can mislead. Stack it against every drill campaign the company has run to see whether the trend is real.</p>
+        <ol class="uc-steps">
+          <li>Open the company profile and pin its full announcement history</li>
+          <li>Scrub the Timeline Bar to step through each campaign</li>
+          <li>Compare grades and intervals across campaigns side-by-side</li>
+          <li>Export the comparison for your notes or a memo</li>
+        </ol>
+        <a href="#" class="btn-link dark"><span>Read the walkthrough</span><span class="arrow">→</span></a>
+      </article>
+
+      <article class="uc-card">
+        <span class="persona">Diligence</span>
+        <h3>Run spatial diligence on a company you might buy</h3>
+        <p>Thinking about taking a position? Walk the tenements, neighbours, and prior drilling before you commit — same scene whether you're an investor or a geologist on the desk.</p>
+        <ol class="uc-steps">
+          <li>Search the company, pin their tenements</li>
+          <li>Overlay neighbour tenements (who else is drilling next door?)</li>
+          <li>Pull in historical state-survey assays inside their ground</li>
+          <li>Save the project as your diligence record</li>
+        </ol>
+        <a href="#" class="btn-link dark"><span>Read the walkthrough</span><span class="arrow">→</span></a>
+      </article>
+
+      <article class="uc-card">
+        <span class="persona">Exploration</span>
+        <h3>Spot under-explored ground from your desk</h3>
+        <p>Replicates the "unpegged Ni-Cu opportunity" workflow — use historical state-survey data and open tenements to find ground worth pegging or following up.</p>
+        <ol class="uc-steps">
+          <li>Overlay open ground polygons</li>
+          <li>Filter government drill collars by commodity</li>
+          <li>Pull assays where they exceed a threshold</li>
+          <li>Export coordinates for field follow-up</li>
+        </ol>
+        <a href="#" class="btn-link dark"><span>Read the walkthrough</span><span class="arrow">→</span></a>
+      </article>
+
+      <article class="uc-card">
+        <span class="persona">Upload</span>
+        <h3>Turn a PDF report into an interactive 3D scene</h3>
+        <p>Drop any public PDF announcement into Canetoad and watch it become a query-able 3D scene. Pairs with the "PDF report → interactive map" tutorial video.</p>
+        <ol class="uc-steps">
+          <li>Drag a PDF onto the canvas</li>
+          <li>Inspect the auto-extracted drill holes and assays</li>
+          <li>Cross-check against the company's prior data</li>
+          <li>Refine the extraction if anything looks off</li>
+        </ol>
+        <a href="#" class="btn-link dark"><span>Read the walkthrough</span><span class="arrow">→</span></a>
+      </article>
+
+      <article class="uc-card">
+        <span class="persona">Pre-publish</span>
+        <h3>Pre-publish dry run of your own announcement</h3>
+        <p>Before your assays hit the ASX, see how the market will spatially interpret them. Catch the obvious questions before they hit your phone.</p>
+        <ol class="uc-steps">
+          <li>Upload the draft results to a private scene</li>
+          <li>Compare against your prior announcements</li>
+          <li>Identify what readers will likely focus on</li>
+          <li>Adjust narrative or supporting maps in the PDF</li>
+        </ol>
+        <a href="#" class="btn-link dark"><span>Read the walkthrough</span><span class="arrow">→</span></a>
+      </article>
+
+      <article class="uc-card">
+        <span class="persona">Share &amp; export</span>
+        <h3>Share a 3D scene with someone else</h3>
+        <p>Send a colleague or a syndicate exactly the view you're looking at — same camera, same layers, same filters. No account required to view.</p>
+        <ol class="uc-steps">
+          <li>Set up the view worth sharing</li>
+          <li>Generate a share link (open to anyone with the URL)</li>
+          <li>Or export PNG / CSV / GeoJSON for downstream tools</li>
+        </ol>
+        <a href="#" class="btn-link dark"><span>Read the walkthrough</span><span class="arrow">→</span></a>
+      </article>
+
+      <article class="uc-card">
+        <span class="persona">Share &amp; export</span>
+        <h3>Export data to QGIS, ArcGIS, or Leapfrog</h3>
+        <p>Take any scene's data out as CSV or GeoJSON and load it into the GIS or geological modelling tool you already use.</p>
+        <ol class="uc-steps">
+          <li>Filter the scene to the data you want to export</li>
+          <li>Choose CSV (tabular) or GeoJSON (spatial)</li>
+          <li>Open the file in QGIS / ArcGIS / Leapfrog</li>
+        </ol>
+        <a href="#" class="btn-link dark"><span>Read the walkthrough</span><span class="arrow">→</span></a>
+      </article>
+
+      <article class="uc-card">
+        <span class="persona">Watchlists</span>
+        <h3>Build a watchlist and get notified on announcements</h3>
+        <p>Stop refreshing the ASX feed. Add the tickers you care about and Canetoad alerts you the moment a spatially-rich announcement lands.</p>
+        <ol class="uc-steps">
+          <li>Add tickers to a watchlist</li>
+          <li>Pick how you want to be notified (email / in-app)</li>
+          <li>Tune the filter so you only get alerted on the announcement types you care about</li>
+        </ol>
+        <a href="#" class="btn-link dark"><span>Read the walkthrough</span><span class="arrow">→</span></a>
+      </article>
+
+      <article class="uc-card">
+        <span class="persona">Getting started</span>
+        <h3>Onboard onto Canetoad from scratch</h3>
+        <p>End-to-end first run — from creating an account, to opening your first 3D scene, to deciding which plan fits.</p>
+        <ol class="uc-steps">
+          <li>Create an account, run the welcome tour</li>
+          <li>Pull up a recent announcement you care about</li>
+          <li>Try one export and one share</li>
+          <li>Pick a plan or talk to the team</li>
+        </ol>
+        <a href="#" class="btn-link dark"><span>Read the walkthrough</span><span class="arrow">→</span></a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- TUTORIALS -->
+<section id="tutorials">
+  <div class="container">
+    <h2 class="section">Tutorials</h2>
+    <p class="section-lead">Short, focused videos from the Canetoad team's YouTube channel. Most run two minutes or less. Click a thumbnail to open on YouTube.</p>
+
+    <div class="tut-group">
+      <h3>Getting started</h3>
+      <div class="tut-grid" id="tut-getting-started"></div>
+    </div>
+
+    <div class="tut-group">
+      <h3>Worked examples</h3>
+      <div class="tut-grid" id="tut-worked"></div>
+    </div>
+
+    <div class="tut-group">
+      <h3>Product updates</h3>
+      <div class="tut-grid" id="tut-updates"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding: 32px 0 96px;">
+  <div class="container">
+    <div class="cta-block">
+      <h2>Still have a question?</h2>
+      <p>The team reads everything that comes through. Drop a line and we'll get back to you, usually same day.</p>
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+        <a href="mailto:hello@canetoad.ai" class="btn-primary">Email the team</a>
+        <a href="https://www.canetoad.ai/" class="btn-link"><span>Back to canetoad.ai</span><span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="grid">
+      <div class="brand">
+        <span class="wordmark">CANETOAD</span>
+        <p>Transforming Drill Data into Investment Insights</p>
+        <div class="socials">
+          <a href="https://x.com/canetoadai" aria-label="X" title="X">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/canetoad/" aria-label="LinkedIn" title="LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.881 3.87 6 2.5 6S.02 4.881.02 3.5C.02 2.12 1.13 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v15H.22zM8.49 8h4.37v2.05h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 7v8.31h-4.56v-7.37c0-1.76-.03-4.02-2.45-4.02-2.46 0-2.84 1.92-2.84 3.9V23H8.49z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@canetoadai" aria-label="YouTube" title="YouTube">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.546 15.568V8.432L15.818 12z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4>This site</h4>
+        <ul>
+          <li><a href="why.html">Why Canetoad</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#use-cases">Use cases</a></li>
+          <li><a href="#tutorials">Tutorials</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Canetoad</h4>
+        <ul>
+          <li><a href="https://www.canetoad.ai/#features">Features</a></li>
+          <li><a href="https://www.canetoad.ai/#pricing">Pricing</a></li>
+          <li><a href="mailto:hello@canetoad.ai">Contact</a></li>
+          <li><a href="https://www.canetoad.ai/legal/terms-of-service">Terms of service</a></li>
+          <li><a href="https://www.canetoad.ai/legal/privacy-policy">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rule"></div>
+    <div class="legal">© 2026 Toad AI Pty Ltd. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  /* ---------- FAQ DATA ---------- */
+  // Live answers (verbatim from canetoad.ai) are marked `verified: true`.
+  // The rest are drafts based on best knowledge of the product — review before launch.
+  window.FAQ = [
+    // ========== GENERAL ==========
+    { cat: "general", verified: true, q: "What is Canetoad?",
+      a: "Canetoad is a mining intelligence platform. We blend realtime announcement data with historical geospatial information to produce realtime insights for both investors and miners alike. At a glance, you can see a company's announcement data, tenements, subsidiaries, and financials so you can make an informed decision ahead of the market." },
+    { cat: "general", q: "Who is Canetoad for?",
+      a: "Three groups: retail and professional ASX investors who care about mining, geologists and explorers who want spatial context fast, and mining-company teams who want to understand how their announcements will land." },
+    { cat: "general", q: "Do I need to be a geologist to use Canetoad?",
+      a: "No. The product is built so that an investor with no geological background can read a result confidently, and so that a geologist can dig into the underlying data when they want to." },
+    { cat: "general", q: "Which browsers does Canetoad support?",
+      a: "Modern Chrome, Edge, and Safari. The 3D scenes use WebGL, so a recent browser version helps. Firefox works but isn't our primary test target." },
+    { cat: "general", q: "Is there a free trial?",
+      a: "See the pricing section on canetoad.ai for the current Investor and Enterprise options. Reach out at hello@canetoad.ai if you'd like a guided trial." },
+    { cat: "general", q: "Where can I follow product updates?",
+      a: "The Canetoad blog, the YouTube channel (@canetoadai), LinkedIn, and X. Tutorials and feature releases are typically posted across all four within a day of shipping." },
+    { cat: "general", q: "I found a bug — how do I report it?",
+      a: "Email hello@canetoad.ai with a screenshot or share-link to the affected scene. Bug reports get triaged quickly, especially anything that affects data correctness." },
+
+    // ========== ANNOUNCEMENTS ==========
+    { cat: "announcements", verified: true, q: "When are ASX announcements released on Canetoad?",
+      a: "Canetoad processes announcements almost immediately upon their release, but due to licensing requirements the announcements and data are embargoed for 20 minutes. After that, you can view, analyse, and export them." },
+    { cat: "announcements", q: "Why is there a 20-minute embargo?",
+      a: "ASX announcement data is licensed, and the licensing terms require a 20-minute delay before redistribution. Canetoad processes the announcement immediately, but the data only becomes available to you after the embargo period clears." },
+    { cat: "announcements", q: "What kinds of announcements get auto-parsed into a 3D scene?",
+      a: "Anything with extractable geospatial content — drill collars, assays, sections, plan views, tenement updates — gets pulled in. Pure-text corporate updates are still listed but won't have a 3D scene attached." },
+    { cat: "announcements", q: "How far back does Canetoad's announcement history go?",
+      a: "Canetoad has a library of every company announcement for the last 2 years, so you can visualise today's results against two years of historical context." },
+    { cat: "announcements", verified: true, q: "How do I compare today's announcement to previous company announcements?",
+      a: "Canetoad has a library of all company announcements for the last 2 years and allows you to visualise current data amongst historical data. Additionally, we render WAMEX data where available and will be adding more states soon!" },
+    { cat: "announcements", verified: true, q: "How can I check a particular ASX company's announcement history?",
+      a: "We have a company overview page that lets you pull up company financial data, subsidiaries, tenements, and reports. From that page, you can view all drill holes, assays, and tenements on a map or in 3D, then share data about that company with others." },
+    { cat: "announcements", q: "Can I set alerts when a company I follow announces?",
+      a: "Yes — add the ticker to a watchlist. You'll be notified when an announcement clears the 20-minute embargo and the scene is ready to view." },
+    { cat: "announcements", q: "Does Canetoad give buy/sell recommendations?",
+      a: "No. Canetoad surfaces evidence and context — drill results, historical comparisons, tenement context — so you can form your own view. We're not financial advisors and don't make recommendations." },
+
+    // ========== 3D & VISUALISATION ==========
+    { cat: "viz", q: "How do the 3D controls work?",
+      a: "Click-drag to pan and rotate, scroll to zoom, shift-drag to tilt. There's a short interactive tour the first time you open a scene, and the controls are also documented in the in-app help menu." },
+    { cat: "viz", q: "Can I measure distances and depths in the scene?",
+      a: "Yes — pick the measure tool from the toolbar. Drop points to read straight-line distance, or use the section view to read depth along a drill trace." },
+    { cat: "viz", q: "Can I take screenshots or screen-record from inside Canetoad?",
+      a: "Yes. The camera icon exports a PNG of the current scene. For video, your OS-level screen recorder works well — the 3D view runs smoothly at 60fps on modern hardware." },
+    { cat: "viz", q: "Can Canetoad visualise large rasters like multi-gigabyte GeoTIFFs?",
+      a: "Yes — Canetoad recently shipped in-browser handling of multi-gigabyte GeoTIFFs with no upload step required. There's a short YouTube walkthrough on the @canetoadai channel." },
+
+    // ========== SHARING & EXPORT ==========
+    { cat: "sharing", verified: true, q: "How do I share Canetoad visualisations with other people?",
+      a: "We have built-in sharing functionality that allows you to share a particular report, company, or tenement—and the exact visualisation you've created—with anyone using a public link. It's helpful if you want to highlight how strong a buy a particular company is that day." },
+    { cat: "sharing", verified: true, q: "Can I export data from Canetoad for use in other geospatial software?",
+      a: "Yes, Canetoad can export selected map areas in formats that are compatible with industry-leading software. There is a 2 km² limit per data export unless you are on the Enterprise plan." },
+    { cat: "sharing", q: "Which file formats can I export?",
+      a: "Standard tabular and spatial formats that load directly into QGIS, ArcGIS, and Leapfrog — typically CSV for tabular data and GeoJSON for spatial. Enterprise customers can request additional formats." },
+    { cat: "sharing", q: "Does the recipient of a share link need a Canetoad account?",
+      a: "No — public share links open in any modern browser without an account. Useful when you're highlighting a company's results to a colleague or syndicate." },
+    { cat: "sharing", q: "Does Canetoad integrate with Leapfrog / QGIS / ArcGIS?",
+      a: "Through file exports today (CSV / GeoJSON). A direct plugin is on the roadmap — drop us a line if it would change how you use Canetoad." },
+
+    // ========== DATA SOURCES ==========
+    { cat: "data", verified: true, q: "What data sources does Canetoad ingest?",
+      a: "ASX announcements directly (subject to the 20-minute embargo), plus Australia-wide government exploration data covering WA, NSW, NT, QLD, SA, TAS, and VIC. The serving layer currently includes 72.6M government drillhole assay rows, 15.6M surface samples, 4.2M drill collars, and 3.1M drillholes with assay data. Coverage continues to expand." },
+    { cat: "data", verified: true, q: "Can you visualise data outside of Australia?",
+      a: "Of course, Canetoad can visualise data anywhere in the world with terrain and satellite imagery. However, we can't provide tenement information or drill collars, samples, and assays from government databases we haven't ingested yet." },
+    { cat: "data", q: "How often is government drill / tenement data refreshed?",
+      a: "Tenement data refreshes whenever the source agency publishes an update — typically daily for active jurisdictions. Drill collars and assays from state-survey packs refresh whenever a new bundle is published, which is typically weekly to monthly depending on the state." },
+    { cat: "data", q: "How do you handle errors or gaps in extracted data?",
+      a: "Every extracted field is traceable back to its source page in the original announcement, so when something looks off it's quick to verify against the PDF. Report bugs in-app and they go straight to the team." },
+    { cat: "data", q: "Can I upload my own drill data?",
+      a: "Yes — the same parser that runs on public announcements can be pointed at your own PDFs or structured data files. For larger or recurring uploads, contact the team about the Enterprise tier." },
+    { cat: "data", q: "Which coordinate systems does Canetoad use?",
+      a: "Internally everything is reprojected to WGS84 for display, with the original coordinate system preserved on export. If a source file lacks a CRS we'll prompt you to specify one." },
+
+    // ========== API & PIPELINES ==========
+    { cat: "api", q: "How does Canetoad extract spatial data from PDFs?",
+      a: "A custom pipeline runs OCR and layout analysis over each announcement PDF, identifies drill collars, assays, sections and tenement references, then geo-locates them against the company's prior data and government survey overlays. The pipeline runs per-announcement in seconds." },
+    { cat: "api", q: "What happens if a PDF has unusual formatting?",
+      a: "The pipeline handles most layouts, but very atypical or hand-drawn diagrams may need manual review. When extraction is incomplete, the announcement still appears in your feed with whatever was successfully parsed, and a flag indicates that the spatial coverage may be partial." },
+    { cat: "api", q: "Do you offer an API for programmatic access?",
+      a: "A REST API for Enterprise customers is in development for pulling normalised announcement and tenement data. Get in touch at hello@canetoad.ai to discuss your use case and timing." },
+    { cat: "api", q: "Is there a webhook for new announcements?",
+      a: "Announcement webhooks that fire once the 20-minute embargo clears are on the Enterprise roadmap. Email hello@canetoad.ai if real-time downstream integration is essential to you." },
+    { cat: "api", q: "How accurate is the spatial extraction?",
+      a: "Accuracy depends on the source — well-formed announcements with embedded coordinates extract near-perfectly, while older or hand-drawn maps require more judgement. Every extracted point links back to its source page so you can verify the original." },
+
+    // ========== PRICING ==========
+    { cat: "pricing", q: "What's the difference between the Investor and Enterprise plans?",
+      a: "Investor is for individuals — full access to ASX-driven workflows, exports (up to 2 km² per export), and watchlists. Enterprise adds seats, removes the 2 km² export limit, and includes options like custom data ingestion, API access, and bespoke integrations. See the pricing section on canetoad.ai for current numbers." },
+    { cat: "pricing", q: "How does billing work?",
+      a: "Monthly or annual, paid by card via our payment processor. Enterprise plans can be invoiced — talk to the team about terms." },
+    { cat: "pricing", q: "Can I cancel any time?",
+      a: "Yes. You can cancel from your account screen and you'll keep access until the end of the period you've already paid for." },
+
+    // ========== ENTERPRISE ==========
+    { cat: "enterprise", q: "How do team seats work on the Enterprise plan?",
+      a: "Enterprise plans include seats for your whole team with shared watchlists and shared saved projects inside a per-tenant workspace. Add or remove seats from the admin area. Reach out for current per-seat pricing." },
+    { cat: "enterprise", q: "Can I get a custom data ingest (e.g. our own private drilling data)?",
+      a: "Yes — Enterprise customers can pipe their own private drilling, assay, or geological data into Canetoad alongside the public sources. We'll work with you to map your formats. Email hello@canetoad.ai to scope." },
+    { cat: "enterprise", q: "Do you offer SSO?",
+      a: "Single sign-on for common providers (Google Workspace, Microsoft 365, SAML) is something Enterprise customers ask about regularly. Get in touch with the specific provider you use and we'll discuss." },
+    { cat: "enterprise", q: "What's the support response time on Enterprise?",
+      a: "Enterprise plans include a defined support response time plus a named contact at Canetoad. Specifics are agreed in your contract — reach out to discuss." },
+    { cat: "enterprise", q: "Can we host Canetoad on our own infrastructure?",
+      a: "Standard Canetoad runs on our cloud. For special cases (e.g. confidential exploration data that can't leave a private cloud), reach out and we can scope a private deployment." },
+
+    // ========== PRIVACY & SECURITY ==========
+    // Answers grounded in canetoad.ai/legal/privacy-policy. Marked verified.
+    { cat: "privacy", verified: true, q: "Where is my Canetoad data stored?",
+      a: "Most personal information is stored in computer systems and databases operated by Canetoad or our external service providers. Some processing or back-up may happen via overseas facilities — when that happens, our privacy commitments still apply. The full statement is in canetoad.ai/legal/privacy-policy." },
+    { cat: "privacy", verified: true, q: "Is my data encrypted and how is it protected?",
+      a: "We implement and maintain processes and security measures to protect personal information from misuse, interference, loss, and unauthorised access. That includes restricting database access, maintaining firewalls, encrypting data, using secure servers in controlled facilities, and requiring employees to follow information security policies and training. Practices are reviewed against industry best practice on an ongoing basis." },
+    { cat: "privacy", verified: true, q: "Who does Canetoad disclose my personal information to?",
+      a: "Personal information may be disclosed to Canetoad's related companies and to external service providers such as IT providers, auditors, legal advisors, geological and investment learning models, mail houses, and our share registrar — so they can perform services for or on our behalf. Disclosure to other third parties only happens where required or authorised by law, or where you've consented." },
+    { cat: "privacy", verified: true, q: "Can I access, correct, or delete my personal information?",
+      a: "Yes. You can request access or correction of the personal information Canetoad holds about you by contacting hello@canetoad.ai. Identity verification may be required. Canetoad also takes reasonable steps to destroy or de-identify personal information once it's no longer needed for the purpose it was collected. EU residents also have GDPR rights to deletion, correction, and data portability." },
+    { cat: "privacy", verified: true, q: "Is Canetoad GDPR and Australian Privacy Principles compliant?",
+      a: "Canetoad follows the Australian Privacy Principles by default. Canetoad doesn't operate an establishment in the EU or target services there, but where it obtains personal information of EU data subjects it intends to comply with the GDPR data-handling regime — including access, deletion, correction, portability, and the right not to be subject to a decision based solely on automated processing." },
+    { cat: "privacy", verified: true, q: "Does Canetoad sell my data?",
+      a: "No. Personal information may be disclosed to related companies, external service providers, and where required by law (described above). It may also be transferred if Canetoad's ownership or control changes, but it isn't sold for marketing or third-party purposes." },
+    { cat: "privacy", verified: true, q: "Does Canetoad use cookies?",
+      a: "Yes. The website uses cookies to recognise you when you return, keep you signed in, and understand how the site is used. Cookies collect things like IP address, browser type, pages visited, and visit timing. You can refuse cookies via your browser settings." },
+    { cat: "privacy", verified: true, q: "How do I opt out of marketing?",
+      a: "Every marketing email includes an opt-out link. You can also email hello@canetoad.ai at any time to ask us to stop sending you marketing communications and we'll do so." }
+  ];
+
+  /* ---------- FAQ RENDER + FILTER ---------- */
+  const listEl = document.getElementById('faq-list');
+  const searchEl = document.getElementById('faq-search');
+  const toolbarEl = document.getElementById('faq-toolbar');
+  let activeCat = 'all';
+
+  function render() {
+    const q = searchEl.value.trim().toLowerCase();
+    const filtered = window.FAQ.filter(item => {
+      const catOK = activeCat === 'all' || item.cat === activeCat;
+      const searchOK = !q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q);
+      return catOK && searchOK;
+    });
+    listEl.innerHTML = filtered.length ? filtered.map((item, i) => `
+      <div class="faq-item" data-open="${i === 0 ? 'true' : 'false'}">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>${item.q}${item.verified ? '' : ' <span class="badge-draft" title="Draft answer — verify with the canetoad team before launch">draft</span>'}</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-a"><p>${item.a}</p><div class="faq-meta">Category: ${item.cat}${item.verified ? ' · Live answer from canetoad.ai' : ' · Draft — verify before launch'}</div></div>
+      </div>
+    `).join('') : `<div style="padding: 40px 0; color: var(--muted); text-align: center;">No matching FAQs. Try a different search.</div>`;
+  }
+
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const open = item.getAttribute('data-open') === 'true';
+    item.parentElement.querySelectorAll('.faq-item').forEach(el => el.setAttribute('data-open', 'false'));
+    item.setAttribute('data-open', open ? 'false' : 'true');
+  }
+
+  toolbarEl.addEventListener('click', e => {
+    if (e.target.classList.contains('faq-pill')) {
+      toolbarEl.querySelectorAll('.faq-pill').forEach(p => p.classList.remove('active'));
+      e.target.classList.add('active');
+      activeCat = e.target.dataset.cat;
+      render();
+    }
+  });
+  searchEl.addEventListener('input', render);
+  render();
+
+  /* ---------- TUTORIALS ---------- */
+  const tutorials = {
+    'tut-getting-started': [
+      { id: 'K1jxgHjk_48', title: "How to Visualize Drill Holes in 3D with CANETOAD's Mapping Tool", duration: "1:36", blurb: "The 3D mapping tool, in under two minutes." },
+      { id: 'wZ_XwKrOXyY', title: "How to Export Data & Share 3D Visualizations", duration: "1:20", blurb: "Exports, share links, and sending scenes to your team." },
+      { id: '-oFNCi83ypo', title: "From PDF Report to Interactive Map in Seconds", duration: "1:20", blurb: "Drop a public PDF, get a query-able 3D scene." }
+    ],
+    'tut-worked': [
+      { id: 'MuyHRYZl0IY', title: "Visualizing Redcastle's High-Grade Results", duration: "1:54", blurb: "Sections, timelines and assay scaling on a real announcement." },
+      { id: 'wUoS22ZOhX0', title: "Caprice Resources: Mineralisation at Depth", duration: "2:34", blurb: "High-grade extension read live from the announcement." },
+      { id: '3RW5TJqCWfw', title: "Arika Resources: 'Golden Holes' & assays vs history", duration: "1:41", blurb: "Comparing today's results to a company's drill history." },
+      { id: 'MrwfWMoDHDs', title: "AM1 — high-grade copper stepout confirmed", duration: "1:01", blurb: "Assay-driven step-out, visualised." },
+      { id: 'crDKvq8w0Es', title: "Using the toad on Carnival (CAV)", duration: "4:58", blurb: "An end-to-end read on a single ticker." },
+      { id: '8nTQUGkw0-Y', title: "Finding an unpegged Ni-Cu opportunity from my desk", duration: "2:07", blurb: "Spotting under-prospected ground with public data." }
+    ],
+    'tut-updates': [
+      { id: 'Tk5NmVE_Cp4', title: "Opening a 5 GB GeoTIFF in your browser (no upload, no crashes)", duration: "1:56", blurb: "Recent feature drop — large rasters, in-browser." },
+      { id: 'wbZHCPDT_WM', title: "Introducing the Timeline Bar", duration: "1:16", blurb: "Scrub through a project's history in 2D & 3D." }
+    ]
+  };
+  function thumb(id) { return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; }
+  function playInline(thumbEl, id) {
+    if (thumbEl.dataset.playing === 'true') return;
+    thumbEl.dataset.playing = 'true';
+    thumbEl.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1" title="YouTube tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+  }
+  Object.entries(tutorials).forEach(([gridId, items]) => {
+    const grid = document.getElementById(gridId);
+    if (!grid) return;
+    grid.innerHTML = items.map(v => `
+      <div class="tut-card">
+        <div class="tut-thumb" role="button" tabindex="0" aria-label="Play ${v.title.replace(/"/g, '&quot;')}" onclick="playInline(this, '${v.id}')" onkeydown="if (event.key==='Enter' || event.key===' ') { event.preventDefault(); playInline(this, '${v.id}'); }">
+          <img src="${thumb(v.id)}" alt="" loading="lazy" />
+          <span class="play" aria-hidden="true">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="30" fill="rgba(255,255,255,0.92)"/>
+              <path d="M26 22 L26 42 L44 32 Z" fill="rgb(2, 8, 23)"/>
+            </svg>
+          </span>
+          <a class="open-yt" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" onclick="event.stopPropagation();" title="Open on YouTube">YouTube ↗</a>
+          <span class="duration">${v.duration}</span>
+        </div>
+        <div class="tut-body">
+          <div class="title">${v.title}</div>
+          <p class="blurb">${v.blurb}</p>
+        </div>
+      </div>
+    `).join('');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Why Canetoad — Read announcements before the market does</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-app: #ffffff;
+    --bg-hero: rgb(2, 8, 23);
+    --bg-card: #f8fafc;
+    --fg: rgb(2, 8, 23);
+    --fg-invert: #ffffff;
+    --muted: rgb(100, 116, 139);
+    --muted-on-dark: rgb(148, 163, 184);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-light: rgb(226, 232, 240);
+    --accent: rgb(127, 86, 217);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Geist", "Geist Fallback", -apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px; color: var(--fg); background: var(--bg-app);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .wordmark { font-style: italic; font-weight: 800; letter-spacing: -0.02em; font-size: 18px; }
+
+  /* NAV */
+  nav.top { position: absolute; top: 0; left: 0; right: 0; padding: 24px 0; z-index: 10; }
+  nav.top .row { display: flex; align-items: center; justify-content: space-between; }
+  nav.top .links { display: flex; gap: 36px; align-items: center; font-size: 15px; font-weight: 500; }
+  nav.top a, nav.top .link-btn {
+    color: var(--fg-invert); opacity: 0.9;
+    background: none; border: none; cursor: pointer; font: inherit;
+  }
+  nav.top a:hover { opacity: 1; }
+  nav.top a.active { opacity: 1; border-bottom: 2px solid white; padding-bottom: 2px; }
+
+  /* HERO */
+  .hero {
+    position: relative; background: var(--bg-hero); color: var(--fg-invert);
+    overflow: hidden; padding: 180px 0 0;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at 50% 30%, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 80%);
+  }
+  .hero::after {
+    content: ""; position: absolute; bottom: 0; left: 50%;
+    width: 1000px; height: 500px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center top, rgba(127, 86, 217, 0.4) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero .container { position: relative; z-index: 2; }
+  h1.display {
+    font-size: 72px; line-height: 1; font-weight: 600; letter-spacing: -1.8px;
+    margin: 0 0 28px; max-width: 1000px;
+  }
+  .lead {
+    font-size: 20px; line-height: 32px; color: var(--muted-on-dark);
+    max-width: 720px; margin: 0 0 40px;
+  }
+  .cta-row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 96px; }
+  .btn-primary {
+    display: inline-flex; align-items: center;
+    padding: 12px 22px; background: #ffffff; color: var(--fg);
+    font-weight: 600; font-size: 15px; border-radius: 8px;
+    transition: transform .15s ease;
+  }
+  .btn-primary:hover { transform: translateY(-1px); }
+  .btn-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-weight: 600; font-size: 15px; color: var(--fg-invert);
+  }
+  .btn-link.dark { color: var(--fg); }
+  .btn-link .arrow { transition: transform .15s ease; }
+  .btn-link:hover .arrow { transform: translateX(3px); }
+
+  /* Product image inside hero */
+  .hero-product {
+    position: relative;
+    margin-top: 16px;
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-bottom: none;
+    background: #0b0f1f;
+    box-shadow: 0 -20px 80px rgba(127,86,217,0.25);
+  }
+  .hero-product img { width: 100%; display: block; }
+  .hero-product::after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: 0; height: 100px;
+    background: linear-gradient(to bottom, transparent, rgb(255,255,255));
+    pointer-events: none;
+  }
+
+  /* GENERIC SECTION */
+  section { padding: 120px 0; }
+  section.tight { padding: 80px 0; }
+  h2.section {
+    font-size: 44px; font-weight: 600; letter-spacing: -1px;
+    line-height: 1.1; margin: 0 0 20px; max-width: 800px;
+  }
+  .section-lead {
+    font-size: 19px; line-height: 30px; color: var(--muted);
+    max-width: 720px; margin: 0 0 56px;
+  }
+
+  /* PROBLEM section (dark) */
+  section.problem {
+    background: var(--bg-hero);
+    color: var(--fg-invert);
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  section.problem::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at 50% 40%, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 80%);
+    pointer-events: none;
+  }
+  section.problem .container { position: relative; z-index: 2; }
+  section.problem h2 { color: white; }
+  section.problem .section-lead { color: var(--muted-on-dark); }
+  .pain-list {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 16px;
+  }
+  .pain {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .pain .pain-num {
+    display: inline-block;
+    font-family: "Geist Mono", monospace;
+    font-size: 12px;
+    color: var(--muted-on-dark);
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+  .pain h3 { font-size: 19px; font-weight: 600; margin: 0 0 12px; line-height: 1.3; letter-spacing: -0.2px; }
+  .pain p { color: var(--muted-on-dark); margin: 0; font-size: 15px; line-height: 24px; }
+
+  /* OUTCOMES section */
+  .outcome-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .outcome {
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 32px;
+    background: #fff;
+    transition: border-color .15s ease, transform .15s ease;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .outcome:hover { border-color: rgb(148, 163, 184); transform: translateY(-2px); }
+  .outcome .icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px;
+    background: rgba(127, 86, 217, 0.1);
+    color: rgb(127, 86, 217);
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .outcome h3 { font-size: 19px; font-weight: 600; margin: 0; letter-spacing: -0.2px; }
+  .outcome p { color: var(--muted); margin: 0; font-size: 15px; line-height: 24px; }
+
+  /* PRODUCT showcase rows */
+  .showcase {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center; margin-top: 64px;
+  }
+  .showcase.reverse .showcase-copy { order: 2; }
+  .showcase.reverse .showcase-img { order: 1; }
+  .showcase-copy .eyebrow {
+    font-family: "Geist Mono", monospace;
+    font-size: 12px; letter-spacing: 0.1em;
+    color: var(--accent); text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .showcase-copy h3 {
+    font-size: 32px; font-weight: 600; letter-spacing: -0.5px;
+    line-height: 1.15; margin: 0 0 16px;
+  }
+  .showcase-copy p {
+    font-size: 17px; line-height: 28px; color: var(--muted); margin: 0 0 16px;
+  }
+  .showcase-img {
+    border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--border-light);
+    background: var(--bg-card);
+  }
+  .showcase-img img { width: 100%; display: block; }
+
+  /* VIDEO grid */
+  .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .v-card {
+    border: 1px solid var(--border-light);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+    transition: border-color .15s ease, transform .15s ease;
+    display: flex; flex-direction: column;
+  }
+  .v-card:hover { border-color: rgb(148, 163, 184); transform: translateY(-2px); }
+  .v-thumb {
+    position: relative; aspect-ratio: 16/9;
+    background: var(--bg-hero) center/cover no-repeat;
+    cursor: pointer;
+  }
+  .v-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .v-thumb iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .v-thumb .play {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(2,8,23,0.15); transition: background .15s ease;
+  }
+  .v-thumb .play svg { filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4)); }
+  .v-card:hover .v-thumb .play { background: rgba(2,8,23,0.35); }
+  .v-thumb .duration {
+    position: absolute; bottom: 8px; right: 8px;
+    background: rgba(0,0,0,0.85); color: #fff;
+    padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: 500;
+  }
+  .v-thumb .open-yt {
+    position: absolute; top: 8px; right: 8px;
+    background: rgba(0,0,0,0.7); color: #fff;
+    padding: 4px 8px; border-radius: 6px;
+    font-size: 11px; font-weight: 500;
+    text-decoration: none;
+    opacity: 0; transition: opacity .15s ease;
+  }
+  .v-card:hover .v-thumb .open-yt { opacity: 1; }
+  .v-body { padding: 16px 16px 20px; }
+  .v-body .title { font-size: 15px; font-weight: 600; line-height: 22px; margin: 0 0 6px; }
+  .v-body p { font-size: 13px; color: var(--muted); line-height: 20px; margin: 0; }
+
+  /* COMPARISON */
+  .compare {
+    background: var(--bg-card);
+  }
+  .compare-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+  }
+  .compare-col {
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .compare-col.bad h3 { color: var(--muted); }
+  .compare-col.good {
+    background: var(--bg-hero); color: var(--fg-invert);
+    border-color: var(--bg-hero);
+    position: relative; overflow: hidden;
+  }
+  .compare-col.good::after {
+    content: ""; position: absolute; bottom: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(127,86,217,0.35), transparent 70%);
+    pointer-events: none;
+  }
+  .compare-col h3 {
+    font-size: 22px; font-weight: 600; margin: 0 0 24px; letter-spacing: -0.3px;
+    position: relative; z-index: 2;
+  }
+  .compare-col ul {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 16px;
+    position: relative; z-index: 2;
+  }
+  .compare-col li {
+    display: flex; gap: 12px; align-items: flex-start;
+    font-size: 15px; line-height: 24px;
+  }
+  .compare-col .time {
+    font-family: "Geist Mono", monospace;
+    font-size: 12px;
+    color: var(--muted);
+    min-width: 56px;
+    padding-top: 4px;
+    letter-spacing: 0.04em;
+  }
+  .compare-col.good .time { color: var(--muted-on-dark); }
+  .compare-col.bad li .label { color: var(--fg); }
+  .compare-col.good li .label { color: var(--fg-invert); }
+
+  /* Real-world case studies */
+  .case-list {
+    display: flex; flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  details.case-study {
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color .15s ease;
+  }
+  details.case-study[open] { border-color: rgb(148, 163, 184); }
+  details.case-study summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 24px 28px;
+    display: flex; gap: 16px; align-items: center; justify-content: space-between;
+    font-size: 17px; font-weight: 600;
+    color: var(--fg);
+    letter-spacing: -0.2px;
+  }
+  details.case-study summary::-webkit-details-marker { display: none; }
+  details.case-study summary::after {
+    content: "+";
+    font-size: 24px; line-height: 1; color: var(--muted);
+    transition: transform .2s ease;
+    flex-shrink: 0;
+  }
+  details.case-study[open] summary::after { transform: rotate(45deg); }
+  details.case-study summary .case-tag {
+    font-family: "Geist Mono", monospace;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent);
+    margin-right: 12px;
+    flex-shrink: 0;
+  }
+  details.case-study .case-body {
+    padding: 0 28px 28px;
+    color: var(--muted);
+    font-size: 15px; line-height: 26px;
+  }
+  details.case-study .case-body p { margin: 0 0 16px; }
+  details.case-study .case-body p:last-child { margin: 0; }
+  details.case-study .case-body strong { color: var(--fg); }
+  details.case-study .case-body .quote {
+    border-left: 3px solid var(--accent);
+    padding: 4px 16px;
+    margin: 16px 0;
+    font-size: 16px;
+    color: var(--fg);
+    font-style: italic;
+  }
+  details.case-study .case-body .case-meta {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-light);
+    font-size: 13px;
+  }
+  details.case-study .case-body .case-meta a {
+    color: var(--fg); text-decoration: underline;
+    text-underline-offset: 3px; text-decoration-thickness: 1px;
+  }
+
+  /* "When..." block */
+  .when-list {
+    border-top: 1px solid var(--border-light);
+  }
+  .when-list .when-item {
+    border-bottom: 1px solid var(--border-light);
+    padding: 24px 0;
+    display: flex; gap: 24px; align-items: flex-start;
+    font-size: 19px; line-height: 28px;
+    color: var(--fg);
+  }
+  .when-list .when-item .marker {
+    color: var(--accent);
+    font-weight: 700;
+    font-family: "Geist Mono", monospace;
+    font-size: 14px;
+    padding-top: 5px;
+    letter-spacing: 0.04em;
+  }
+
+  /* CTA */
+  .cta-block {
+    background: var(--bg-hero); color: var(--fg-invert);
+    border-radius: 24px; padding: 96px 32px;
+    text-align: center; position: relative; overflow: hidden;
+    margin: 64px 0;
+  }
+  .cta-block::after {
+    content: ""; position: absolute; bottom: -200px; left: 50%;
+    width: 700px; height: 500px; transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(127, 86, 217, 0.4) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-block > * { position: relative; z-index: 2; }
+  .cta-block h2 { font-size: 44px; font-weight: 600; letter-spacing: -1px; line-height: 1.1; margin: 0 0 16px; }
+  .cta-block p { font-size: 18px; line-height: 28px; color: var(--muted-on-dark); margin: 0 auto 32px; max-width: 560px; }
+
+  /* FOOTER */
+  footer { background: var(--bg-hero); color: var(--fg-invert); padding: 80px 0 32px; }
+  footer .grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 64px; }
+  footer .brand p { color: var(--muted-on-dark); margin: 16px 0 24px; font-size: 14px; }
+  footer .socials { display: flex; gap: 16px; }
+  footer .socials a { color: var(--muted-on-dark); }
+  footer .socials a:hover { color: var(--fg-invert); }
+  footer h4 { font-size: 14px; font-weight: 600; margin: 0 0 16px; }
+  footer ul { list-style: none; padding: 0; margin: 0; }
+  footer li { margin-bottom: 12px; }
+  footer li a { color: var(--muted-on-dark); font-size: 14px; }
+  footer li a:hover { color: var(--fg-invert); }
+  footer .rule { border-top: 1px solid var(--border); margin: 24px 0 16px; }
+  footer .legal { color: var(--muted-on-dark); font-size: 13px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    h1.display { font-size: 48px; letter-spacing: -1.2px; }
+    h2.section { font-size: 32px; }
+    .pain-list { grid-template-columns: 1fr; }
+    .outcome-grid { grid-template-columns: 1fr; }
+    .showcase { grid-template-columns: 1fr; gap: 32px; }
+    .showcase.reverse .showcase-copy, .showcase.reverse .showcase-img { order: initial; }
+    .video-grid { grid-template-columns: repeat(2, 1fr); }
+    .compare-grid { grid-template-columns: 1fr; }
+    footer .grid { grid-template-columns: 1fr; }
+    nav.top .links { gap: 18px; font-size: 14px; }
+    .hero { padding: 140px 0 0; }
+  }
+  @media (max-width: 600px) {
+    h1.display { font-size: 38px; line-height: 1.05; }
+    .video-grid { grid-template-columns: 1fr; }
+    .cta-block { padding: 64px 24px; border-radius: 16px; }
+  }
+
+  /* Visualisations gallery */
+  .viz-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .viz-card {
+    border: 1px solid var(--border-light);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+    transition: border-color .15s ease, transform .15s ease;
+    display: flex; flex-direction: column;
+  }
+  .viz-card:hover { border-color: rgb(148, 163, 184); transform: translateY(-2px); }
+  .viz-thumb {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: var(--bg-hero) center/cover no-repeat;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .viz-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .viz-thumb iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .viz-thumb .play {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(2,8,23,0.15);
+    transition: background .15s ease;
+  }
+  .viz-thumb .play svg { filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4)); }
+  .viz-card:hover .viz-thumb .play { background: rgba(2,8,23,0.35); }
+  .viz-thumb .open-yt {
+    position: absolute; top: 8px; right: 8px;
+    background: rgba(0,0,0,0.7); color: #fff;
+    padding: 4px 8px; border-radius: 6px;
+    font-size: 11px; font-weight: 500;
+    text-decoration: none;
+    opacity: 0; transition: opacity .15s ease;
+  }
+  .viz-card:hover .viz-thumb .open-yt { opacity: 1; }
+  .viz-body { padding: 14px 16px 18px; }
+  .viz-body .tag {
+    font-family: "Geist Mono", monospace;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 6px;
+  }
+  .viz-body .title { font-size: 15px; font-weight: 600; line-height: 22px; margin: 0 0 4px; }
+  .viz-body p { font-size: 13px; color: var(--muted); line-height: 20px; margin: 0; }
+
+  /* Inline case-study image */
+  .case-image {
+    margin: 16px 0 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+    aspect-ratio: 16/9;
+    background: var(--bg-card);
+    position: relative;
+    cursor: pointer;
+  }
+  .case-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .case-image iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .case-image .play {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(2,8,23,0.15);
+    transition: background .15s ease;
+  }
+  .case-image:hover .play { background: rgba(2,8,23,0.35); }
+
+  @media (max-width: 900px) {
+    .viz-gallery { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .viz-gallery { grid-template-columns: 1fr; }
+  }
+
+</style>
+</head>
+<body>
+
+<header style="background: var(--bg-hero); color: white;">
+  <nav class="top">
+    <div class="container row">
+      <a href="https://www.canetoad.ai/" class="wordmark">CANETOAD</a>
+      <div class="links">
+        <a href="why.html" class="active">Why Canetoad</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#use-cases">Use cases</a>
+        <a href="index.html#tutorials">Tutorials</a>
+        <a href="https://www.canetoad.ai/" class="link-btn">Sign in →</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="container">
+      <h1 class="display">Read today's ASX mining<br/>announcement before<br/>the market does.</h1>
+      <p class="lead">
+        Canetoad turns dense PDF announcements into 3D scenes with two years of company context — in the time it takes to make a coffee. Built for the speed at which ASX mining moves.
+      </p>
+      <div class="cta-row">
+        <a href="https://www.canetoad.ai/" class="btn-primary">Start using Canetoad</a>
+        <a href="#in-action" class="btn-link"><span>See it in action</span><span class="arrow">↓</span></a>
+      </div>
+
+      <div class="hero-product">
+        <img src="https://www.canetoad.ai/company_view.png" alt="A Canetoad company-overview scene: tenements, drill collars, and historical assays layered in 3D" loading="eager" />
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="container">
+    <h2 class="section">ASX announcements weren't designed for the speed of modern investing.</h2>
+    <p class="section-lead">A drill result lands in a 12-page PDF at 9:31am. Coordinates are buried in tables. Sections are on page seven. By the time you've plotted it against the company's history, the market has already moved.</p>
+
+    <div class="pain-list">
+      <div class="pain">
+        <span class="pain-num">01 / THE READ</span>
+        <h3>You read the PDF.</h3>
+        <p>Twelve pages. The grades are in a table on page four. The plan view is on page seven. The section is appendix C. You have minutes.</p>
+      </div>
+      <div class="pain">
+        <span class="pain-num">02 / THE PLOT</span>
+        <h3>You plot it yourself.</h3>
+        <p>Open QGIS. Paste collars. Pick a projection. Find the company's prior drilling. Layer it on. By the time it looks right, you're an hour deep.</p>
+      </div>
+      <div class="pain">
+        <span class="pain-num">03 / THE SHARE</span>
+        <h3>You can't share what you see.</h3>
+        <p>A flat screenshot in Slack doesn't let your team rotate the scene or zoom into one hole. You write a memo. They read half of it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT CHANGES -->
+<section>
+  <div class="container">
+    <h2 class="section">Canetoad turns announcements into scenes.</h2>
+    <p class="section-lead">Drop a fresh announcement in. Get a 3D map of where the holes are, what they hit, and how today compares to every drill campaign in the company's history. Purpose-built for the way ASX announcements actually arrive.</p>
+
+    <div class="showcase">
+      <div class="showcase-copy">
+        <div class="eyebrow">COMPANY VIEW</div>
+        <h3>Two years of context, in one scene.</h3>
+        <p>Every prior drill collar, assay, tenement, and announcement from the same company — layered onto a single 3D map. Scrub the Timeline Bar to compare today's section to every campaign that came before.</p>
+        <p>You see at a glance whether today's holes extend known mineralisation, step out into virgin ground, or repeat what was already known.</p>
+      </div>
+      <div class="showcase-img">
+        <img src="https://www.canetoad.ai/company_view.png" alt="Canetoad's company overview, showing tenements, drill collars, and prior assays on a single 3D map" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="showcase reverse" style="margin-top: 96px;">
+      <div class="showcase-copy">
+        <div class="eyebrow">REPORTS</div>
+        <h3>Every data point traces back to its source.</h3>
+        <p>Every drill collar, every assay, every section in Canetoad links to the exact page of the announcement PDF it came from. When something looks off, you can verify it in one click.</p>
+        <p>Defensible reasoning. No black box.</p>
+      </div>
+      <div class="showcase-img">
+        <img src="https://www.canetoad.ai/reports.png" alt="A Canetoad announcement view with the source PDF visible alongside extracted spatial data" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="showcase" style="margin-top: 96px;">
+      <div class="showcase-copy">
+        <div class="eyebrow">DATA</div>
+        <h3>Public, private, and your own.</h3>
+        <p>Australia-wide government exploration data is live — every new announcement comes with rich geological context from day one. <strong>72.6M government drillhole assay rows · 15.6M surface samples · 4.2M drill collars</strong>, spanning WA, NSW, NT, QLD, SA, TAS, and VIC.</p>
+        <p>Plus ASX announcements (subject to the 20-minute embargo), government tenement layers, and — on Enterprise — your own private drilling and assay data, all in the same scene.</p>
+      </div>
+      <div class="showcase-img">
+        <img src="https://www.canetoad.ai/provider-cloud.png" alt="Canetoad data providers: announcements, state surveys, tenements, and private data sources" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="showcase reverse" style="margin-top: 96px;">
+      <div class="showcase-copy">
+        <div class="eyebrow">SHARE &amp; EXPORT</div>
+        <h3>One link. Anyone can open it.</h3>
+        <p>Generate a public share link for any view in Canetoad — a specific drillhole, an entire tenement, the exact 3D scene you've set up. Send it to a colleague, a syndicate, a journalist. <strong>They don't need a Canetoad account to view it.</strong></p>
+        <p>Working with QGIS, ArcGIS, or Leapfrog? Export the same data as CSV or GeoJSON in one click. The 2 km² export limit applies on the Investor plan; Enterprise removes it.</p>
+        <a href="https://www.youtube.com/watch?v=wZ_XwKrOXyY" target="_blank" rel="noopener" class="btn-link dark" style="font-size: 14px;">
+          <span>Watch the share &amp; export tutorial</span><span class="arrow">↗</span>
+        </a>
+      </div>
+      <div class="showcase-img">
+        <img src="https://www.canetoad.ai/documents.png" alt="A Canetoad announcement view ready to share via public link or export to CSV / GeoJSON" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section style="background: var(--bg-card);">
+  <div class="container">
+    <h2 class="section">What you get with Canetoad.</h2>
+    <p class="section-lead">Six things you should be able to expect from any tool that handles your investment workflow. Each one is a thing Canetoad does that the alternative — PDFs plus QGIS plus a spreadsheet — does not.</p>
+
+    <div class="outcome-grid">
+      <div class="outcome">
+        <span class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </span>
+        <h3>Minutes, not days.</h3>
+        <p>A defensible read on a fresh announcement in under five minutes — no GIS expertise required.</p>
+      </div>
+
+      <div class="outcome">
+        <span class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </span>
+        <h3>Two years of context, in one scene.</h3>
+        <p>Every prior drill collar, assay, and tenement from the same company, layered on the same map.</p>
+      </div>
+
+      <div class="outcome">
+        <span class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        <h3>Spatial reasoning, not just text.</h3>
+        <p>Two announcements with similar headline grades can mean very different things on the ground. Canetoad shows you which.</p>
+      </div>
+
+      <div class="outcome">
+        <span class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <h3>Find opportunities others miss.</h3>
+        <p>Use historical WAMEX data and open tenements to spot under-explored ground worth pegging — from your desk.</p>
+      </div>
+
+      <div class="outcome">
+        <span class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </span>
+        <h3>Defensible reasoning, every time.</h3>
+        <p>Every extracted data point links back to its source page in the announcement PDF. You can show your work.</p>
+      </div>
+
+      <div class="outcome">
+        <span class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </span>
+        <h3>Share what you see.</h3>
+        <p>A public link to your exact 3D view, ready to forward to your team or syndicate. No account required to view.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FEATURED VISUALISATIONS -->
+<section style="background: var(--bg-card);">
+  <div class="container">
+    <h2 class="section">More views from inside Canetoad.</h2>
+    <p class="section-lead">Real scenes captured from the product, each tied to a specific workflow. Click any thumbnail to play the workflow video inline.</p>
+
+    <div class="viz-gallery" id="viz-gallery"></div>
+  </div>
+</section>
+
+<!-- IN ACTION -->
+<section id="in-action">
+  <div class="container">
+    <h2 class="section">See it in action.</h2>
+    <p class="section-lead">Three short tutorials from the Canetoad team showing the workflows above on real ASX announcements. Click any thumbnail to play inline.</p>
+
+    <div class="video-grid" id="video-grid"></div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="compare">
+  <div class="container">
+    <h2 class="section">Same announcement. Two workflows.</h2>
+    <p class="section-lead">A gold junior drops drill results at 9:31am. Here's the morning that follows on each side.</p>
+
+    <div class="compare-grid">
+      <div class="compare-col bad">
+        <h3>Without Canetoad</h3>
+        <ul>
+          <li><span class="time">9:31</span><span class="label">PDF lands. Skim twelve pages.</span></li>
+          <li><span class="time">9:35</span><span class="label">Find the coordinates table. Type into a spreadsheet.</span></li>
+          <li><span class="time">9:50</span><span class="label">Open QGIS. Paste collars. Pick the right projection.</span></li>
+          <li><span class="time">10:10</span><span class="label">Pull the company's prior campaign from your archive. Layer it on.</span></li>
+          <li><span class="time">10:30</span><span class="label">Build sections. Note which holes are net new.</span></li>
+          <li><span class="time">10:45</span><span class="label">Take screenshots. Write a memo for the team.</span></li>
+          <li><span class="time">11:00</span><span class="label">Send the memo. The market has already moved.</span></li>
+        </ul>
+      </div>
+
+      <div class="compare-col good">
+        <h3>With Canetoad</h3>
+        <ul>
+          <li><span class="time">9:31</span><span class="label">Announcement lands. Open it in Canetoad.</span></li>
+          <li><span class="time">9:32</span><span class="label">3D scene with two years of company history loads.</span></li>
+          <li><span class="time">9:34</span><span class="label">Scrub the Timeline Bar. See today's section against every prior campaign.</span></li>
+          <li><span class="time">9:36</span><span class="label">Generate a share link. Forward to the team.</span></li>
+          <li><span class="time">9:51</span><span class="label">Embargo clears. You're already in front of the market.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REAL-WORLD CASES -->
+<section style="background: var(--bg-card);">
+  <div class="container">
+    <h2 class="section">Real-world cases.</h2>
+    <p class="section-lead">Concrete examples of Canetoad doing what the bullet points above promise. Each is grounded in a real workflow you can verify on the Canetoad team's LinkedIn or YouTube.</p>
+
+    <div class="case-list">
+
+      <details class="case-study" open>
+        <summary>
+          <span><span class="case-tag">Exploration</span>Alex Hewlett finds an unpegged Ni-Cu-Co opportunity next to the Savannah Nickel Mine — from his desk.</summary>
+        </summary>
+        <div class="case-body">
+          <div class="case-image" role="button" tabindex="0" aria-label="Play Alex Hewlett's unpegged Ni-Cu opportunity demo" onclick="playCaseInline(this, '8nTQUGkw0-Y')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playCaseInline(this,'8nTQUGkw0-Y');}">
+            <img src="https://i.ytimg.com/vi/8nTQUGkw0-Y/maxresdefault.jpg" alt="Canetoad explore view showing the unpegged Ni-Cu opportunity next to the Savannah Nickel Mine" loading="lazy" />
+            <span class="play" aria-hidden="true">
+              <svg width="56" height="56" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="30" fill="rgba(255,255,255,0.92)"/>
+                <path d="M26 22 L26 42 L44 32 Z" fill="rgb(2, 8, 23)"/>
+              </svg>
+            </span>
+          </div>
+          <p>While testing Canetoad's "explore function", Alex stumbled across <strong>a vacant block of land sitting right next to the established Savannah Nickel Mine</strong>. A quick 3D check of historical drill data on that unpegged ground turned up what he described as a "crazy interesting interval": <strong>4 m at ~1% Nickel, plus significant Cobalt and Copper</strong>.</p>
+
+          <div class="quote">"This is about finding the opportunities hiding in plain sight, allowing you to validate a target before you even set foot on-site."</div>
+
+          <p>The workflow took the form of: open Canetoad → run the explore function on the area of interest → overlay open-ground tenement polygons → pull in historical state-survey assays → spot the cluster → save the share link. All from a desktop.</p>
+
+          <p><strong>Why it matters:</strong> this is the long-tail of mineral exploration — public drill data on un-pegged ground that nobody's looked at because nobody's overlaid it before. Canetoad makes that overlay trivial. The cost of "looking" drops, so more ground gets looked at, so more opportunities get found.</p>
+
+          <div class="case-meta">
+            <a href="https://www.linkedin.com/company/canetoad/posts/" target="_blank" rel="noopener">Original LinkedIn post ↗</a>
+            <a href="https://www.youtube.com/watch?v=8nTQUGkw0-Y" target="_blank" rel="noopener">Tutorial video ↗</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="case-study">
+        <summary>
+          <span><span class="case-tag">Diligence</span>Spotting sampling bias in air-blown / aircore drilling announcements.</summary>
+        </summary>
+        <div class="case-body">
+          <p>Headline grades on aircore or air-blown drill announcements can read better than the underlying mineralisation actually is — drill cuttings get carried up the hole, fines drift between intervals, dust can contaminate the sample, and high-grade specks get over-represented relative to bulk material.</p>
+
+          <p>A geologist reading the announcement will spot this from the methodology page. <strong>An investor often won't.</strong> Canetoad helps by laying the announcement next to the company's prior drilling on the same site — if the new aircore numbers don't match what nearby diamond or RC drilling has historically returned in the same rock, that's a flag worth pausing on.</p>
+
+          <div class="quote">"Use it to help guide your own decisions more meaningfully — not just for the headline grade, but for whether the headline grade is even representative."</div>
+
+          <p><strong>How to do it in Canetoad:</strong> open the announcement, toggle on the company's historical drill collars by drill type, compare adjacent holes in section view, check whether the surface geochemistry from state-survey samples corroborates the announcement's intercepts.</p>
+
+          <p><em>This is more advanced research and won't be relevant on every announcement — but it's one of the places where Canetoad earns its keep beyond the headline read.</em></p>
+        </div>
+      </details>
+
+      <details class="case-study">
+        <summary>
+          <span><span class="case-tag">Speed</span>5 GB GeoTIFFs in the browser, in 20 seconds.</summary>
+        </summary>
+        <div class="case-body">
+          <div class="case-image" role="button" tabindex="0" aria-label="Play the 5 GB GeoTIFF in browser demo" onclick="playCaseInline(this, 'Tk5NmVE_Cp4')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playCaseInline(this,'Tk5NmVE_Cp4');}">
+            <img src="https://i.ytimg.com/vi/Tk5NmVE_Cp4/maxresdefault.jpg" alt="Canetoad rendering a 5 GB GeoTIFF as a smooth pannable map layer in the browser" loading="lazy" />
+            <span class="play" aria-hidden="true">
+              <svg width="56" height="56" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="30" fill="rgba(255,255,255,0.92)"/>
+                <path d="M26 22 L26 42 L44 32 Z" fill="rgb(2, 8, 23)"/>
+              </svg>
+            </span>
+          </div>
+          <p>QGIS chokes on multi-gigabyte rasters — there are open bug reports going back a decade. Felt, MapTiler, and ArcGIS Online require you to upload the file to their servers first. Most "browser GeoTIFF viewers" load the whole file into memory and freeze the tab.</p>
+
+          <p>The Canetoad team rebuilt this. <strong>Drag a 5 GB GeoTIFF onto Canetoad and it renders as a smooth, pannable map layer in about 20 seconds.</strong> No stutter. No memory crash. No 20-minute upload. No "please convert to Cloud Optimised GeoTIFF first."</p>
+
+          <p><strong>Why it matters:</strong> if you're working with regional magnetic, gravity, or remote-sensing data, the file sizes are often gigabytes. The friction of opening them is the reason a lot of analysis simply doesn't happen.</p>
+
+          <div class="case-meta">
+            <a href="https://www.youtube.com/watch?v=Tk5NmVE_Cp4" target="_blank" rel="noopener">Watch the demo ↗</a>
+          </div>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHEN -->
+<section>
+  <div class="container">
+    <h2 class="section">Canetoad earns its keep every time you…</h2>
+    <p class="section-lead">If any of the below sound like your week, the maths is simple.</p>
+
+    <div class="when-list">
+      <div class="when-item"><span class="marker">01</span><span>…want to read a fresh ASX drill announcement without losing the morning to it.</span></div>
+      <div class="when-item"><span class="marker">02</span><span>…are evaluating a small mining stock you don't know well and need spatial context fast.</span></div>
+      <div class="when-item"><span class="marker">03</span><span>…need to send spatial context to a colleague or syndicate without writing a memo.</span></div>
+      <div class="when-item"><span class="marker">04</span><span>…want to spot historical drill data on open tenements before someone else does.</span></div>
+      <div class="when-item"><span class="marker">05</span><span>…are an IR or comms team preparing your own announcement and want to predict how the market will read it.</span></div>
+      <div class="when-item"><span class="marker">06</span><span>…export to QGIS, ArcGIS, or Leapfrog and want the input data already cleaned and georeferenced.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="tight">
+  <div class="container">
+    <div class="cta-block">
+      <h2>Try Canetoad today.</h2>
+      <p>Pricing starts at the Investor plan. Try it, see whether it earns its keep, and reach out if you'd like a guided trial.</p>
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+        <a href="https://www.canetoad.ai/" class="btn-primary">Get started</a>
+        <a href="https://www.canetoad.ai/#pricing" class="btn-link"><span>See pricing</span><span class="arrow">→</span></a>
+        <a href="mailto:hello@canetoad.ai" class="btn-link"><span>Email the team</span><span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="grid">
+      <div class="brand">
+        <span class="wordmark">CANETOAD</span>
+        <p>Transforming Drill Data into Investment Insights</p>
+        <div class="socials">
+          <a href="https://x.com/canetoadai" aria-label="X" title="X">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/canetoad/" aria-label="LinkedIn" title="LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.881 3.87 6 2.5 6S.02 4.881.02 3.5C.02 2.12 1.13 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v15H.22zM8.49 8h4.37v2.05h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 7v8.31h-4.56v-7.37c0-1.76-.03-4.02-2.45-4.02-2.46 0-2.84 1.92-2.84 3.9V23H8.49z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@canetoadai" aria-label="YouTube" title="YouTube">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.546 15.568V8.432L15.818 12z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4>This site</h4>
+        <ul>
+          <li><a href="why.html">Why Canetoad</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="index.html#use-cases">Use cases</a></li>
+          <li><a href="index.html#tutorials">Tutorials</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Canetoad</h4>
+        <ul>
+          <li><a href="https://www.canetoad.ai/#features">Features</a></li>
+          <li><a href="https://www.canetoad.ai/#pricing">Pricing</a></li>
+          <li><a href="mailto:hello@canetoad.ai">Contact</a></li>
+          <li><a href="https://www.canetoad.ai/legal/terms-of-service">Terms of service</a></li>
+          <li><a href="https://www.canetoad.ai/legal/privacy-policy">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rule"></div>
+    <div class="legal">© 2026 Toad AI Pty Ltd. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  const proofVideos = [
+    { id: '-oFNCi83ypo', title: "From PDF Report to Interactive Map in Seconds", duration: "1:20", blurb: "The 'minutes not days' workflow on a real announcement." },
+    { id: 'wbZHCPDT_WM', title: "Introducing the Timeline Bar", duration: "1:16", blurb: "Compare today's results to two years of company history." },
+    { id: '8nTQUGkw0-Y', title: "Finding an Unpegged Ni-Cu Opportunity from my Desk", duration: "2:07", blurb: "Spotting under-explored ground with public data only." }
+  ];
+  function thumb(id) { return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; }
+  function playInline(thumbEl, id) {
+    if (thumbEl.dataset.playing === 'true') return;
+    thumbEl.dataset.playing = 'true';
+    thumbEl.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1" title="Canetoad tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+  }
+  document.getElementById('video-grid').innerHTML = proofVideos.map(v => `
+    <div class="v-card">
+      <div class="v-thumb" role="button" tabindex="0" aria-label="Play ${v.title.replace(/"/g,'&quot;')}" onclick="playInline(this, '${v.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playInline(this,'${v.id}');}">
+        <img src="${thumb(v.id)}" alt="" loading="lazy" />
+        <span class="play" aria-hidden="true">
+          <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="30" fill="rgba(255,255,255,0.92)"/>
+            <path d="M26 22 L26 42 L44 32 Z" fill="rgb(2, 8, 23)"/>
+          </svg>
+        </span>
+        <a class="open-yt" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" onclick="event.stopPropagation();" title="Open on YouTube">YouTube ↗</a>
+        <span class="duration">${v.duration}</span>
+      </div>
+      <div class="v-body">
+        <div class="title">${v.title}</div>
+        <p>${v.blurb}</p>
+      </div>
+    </div>
+  `).join('');
+
+  /* ---------- FEATURED VISUALISATIONS GALLERY ---------- */
+  const featuredVisualisations = [
+    { id: 'MuyHRYZl0IY', tag: 'Sections + Timeline', title: "Redcastle's high-grade results, scaled by assay", blurb: "Custom polygon cross-sections plus the Timeline Bar isolating today's holes from history." },
+    { id: 'wbZHCPDT_WM', tag: 'Timeline Bar',        title: "The Timeline Bar in 2D and 3D",                   blurb: "Scrub through a mining project's history hole-by-hole." },
+    { id: 'wUoS22ZOhX0', tag: 'Caprice',             title: "High-grade extending at depth",                    blurb: "Reading a Caprice Resources announcement live on the day." },
+    { id: '3RW5TJqCWfw', tag: 'Arika',               title: "Pending assays vs. history",                       blurb: "Spotting a cluster of pending-assay holes next to known high-grade mineralisation." },
+    { id: 'crDKvq8w0Es', tag: 'CAV',                 title: "End-to-end read on Carnavale Resources",           blurb: "Two years of public announcements layered onto one Kookynie scene." },
+    { id: 'MrwfWMoDHDs', tag: 'AM1',                 title: "Measuring step-out distances",                     blurb: "Using the measurement tool to verify the real-world distance between intercepts." }
+  ];
+  function vizThumb(id) { return `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`; }
+  function playViz(thumbEl, id) {
+    if (thumbEl.dataset.playing === 'true') return;
+    thumbEl.dataset.playing = 'true';
+    thumbEl.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1" title="Canetoad tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+  }
+  function playCaseInline(el, id) {
+    if (el.dataset.playing === 'true') return;
+    el.dataset.playing = 'true';
+    el.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1" title="Canetoad tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+  }
+  document.getElementById('viz-gallery').innerHTML = featuredVisualisations.map(v => `
+    <div class="viz-card">
+      <div class="viz-thumb" role="button" tabindex="0" aria-label="Play ${v.title.replace(/"/g,'&quot;')}" onclick="playViz(this, '${v.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playViz(this,'${v.id}');}">
+        <img src="${vizThumb(v.id)}" alt="" loading="lazy" />
+        <span class="play" aria-hidden="true">
+          <svg width="56" height="56" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="30" fill="rgba(255,255,255,0.92)"/>
+            <path d="M26 22 L26 42 L44 32 Z" fill="rgb(2, 8, 23)"/>
+          </svg>
+        </span>
+        <a class="open-yt" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" onclick="event.stopPropagation();" title="Open on YouTube">YouTube ↗</a>
+      </div>
+      <div class="viz-body">
+        <div class="tag">${v.tag}</div>
+        <div class="title">${v.title}</div>
+        <p>${v.blurb}</p>
+      </div>
+    </div>
+  `).join('');
+
+</script>
+</body>
+</html>
